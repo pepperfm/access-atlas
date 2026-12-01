@@ -42,16 +42,10 @@
 ./vendor/bin/sail php vendor/bin/phpstan analyse --no-progress
 ```
 
-### PHP CS Fixer
+### Pun
 
 ```bash
-./vendor/bin/sail php vendor/bin/php-cs-fixer fix --diff -v --dry-run
-```
-
-### Pint
-
-```bash
-./vendor/bin/sail php vendor/bin/pint --dirty --format agent
+make php-style-check
 ```
 
 ### Тесты

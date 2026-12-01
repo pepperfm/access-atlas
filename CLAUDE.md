@@ -19,7 +19,7 @@ This application is a Laravel application and its main Laravel ecosystems packag
 - laravel/boost (BOOST) - v2
 - laravel/mcp (MCP) - v0
 - laravel/pail (PAIL) - v1
-- laravel/pint (PINT) - v1
+- Pun (host PHP formatting and linting)
 - laravel/sail (SAIL) - v1
 - pestphp/pest (PEST) - v4
 - phpunit/phpunit (PHPUNIT) - v12
@@ -282,12 +282,13 @@ Wayfinder generates TypeScript functions for Laravel routes. Import from `@/acti
 - Query Merging: `show(1, { mergeQuery: { page: 2, sort: null } })` merges with current URL, `null` removes params.
 - Inertia: Use `.form()` with `<Form>` component or `form.submit(store())` with useForm.
 
-=== pint/core rules ===
+=== pun/core rules ===
 
-# Laravel Pint Code Formatter
+# Pun PHP Formatting and Linting
 
-- If you have modified any PHP files, you must run `vendor/bin/sail bin pint --dirty --format agent` before finalizing changes to ensure your code matches the project's expected style.
-- Do not run `vendor/bin/sail bin pint --test --format agent`, simply run `vendor/bin/sail bin pint --format agent` to fix any formatting issues.
+- Call native PHP functions without a leading backslash.
+
+- If you have modified any PHP files, you must run `pun --agent format --dirty && pun --agent lint --fix --dirty && pun --agent format --dirty` before finalizing changes to ensure your code matches the project's expected style.
 
 === pest/core rules ===
 

@@ -62,8 +62,7 @@ cp .env.example .env
 ```bash
 ./vendor/bin/sail bun run typecheck
 ./vendor/bin/sail php vendor/bin/phpstan analyse --no-progress
-./vendor/bin/sail php vendor/bin/php-cs-fixer fix --diff -v --dry-run
-./vendor/bin/sail php vendor/bin/pint --dirty --format agent
+make php-style-check
 ./vendor/bin/sail artisan test --compact
 ```
 

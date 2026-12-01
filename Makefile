@@ -1,3 +1,8 @@
+PUN ?= pun
+
+.NOTPARALLEL:
+.PHONY: php-style php-style-check
+
 #-----------------------------------------------------------
 # Docker
 #-----------------------------------------------------------
@@ -48,18 +53,17 @@ env:
 #-----------------------------------------------------------
 # Linter
 #-----------------------------------------------------------
-pint:
-	./vendor/bin/sail pint -v --test
+php-style-check:
+	$(PUN) format --test
+	$(PUN) lint
 
-# Fix code directly
-pint-hard:
-	./vendor/bin/sail pint -v
+php-style:
+	$(PUN) format
+	$(PUN) lint --fix
+	$(PUN) format
 
 stan:
 	./vendor/bin/sail bin phpstan analyse
-
-lint:
-	./vendor/bin/sail bin php-cs-fixer fix --diff -v
 
 bun-fix:
 	./vendor/bin/sail bun run lint:fix
@@ -69,10 +73,9 @@ bun-type:
 test:
 	./vendor/bin/sail php artisan test
 
-#check: pint lint analyze test
-check: pint test
-style: pint-hard lint bun-fix
-style-hard: pint-hard lint bun-fix bun-type
+check: php-style test
+style: php-style bun-fix
+style-hard: php-style bun-fix bun-type
 
 init: env
 	chmod 755 ./sail
